@@ -88,7 +88,39 @@
             border-bottom: 1px solid #dee2e6;
         }
 
-        tr:hover {
+        /* Remove default row hover */
+        
+        /* Session group hover effects - target the tbody to highlight all rows in a group */
+        tbody:has(.session-group-1:hover) .session-group-1 {
+            background-color: #f8f9fa;
+        }
+
+        tbody:has(.session-group-2:hover) .session-group-2 {
+            background-color: #f8f9fa;
+        }
+
+        tbody:has(.session-group-3:hover) .session-group-3 {
+            background-color: #f8f9fa;
+        }
+
+        /* Fallback for browsers that don't support :has() */
+        .session-group-1:hover,
+        .session-group-1:hover ~ .session-group-1 {
+            background-color: #f8f9fa;
+        }
+
+        .session-group-2:hover,
+        .session-group-2:hover ~ .session-group-2 {
+            background-color: #f8f9fa;
+        }
+
+        .session-group-3:hover,
+        .session-group-3:hover ~ .session-group-3 {
+            background-color: #f8f9fa;
+        }
+
+        /* Individual row hover for non-grouped rows */
+        tr:not([class]):hover {
             background-color: #f8f9fa;
         }
 
@@ -145,6 +177,27 @@
             text-decoration: underline;
         }
 
+        .footnote {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 0.85em;
+            font-style: italic;
+        }
+
+        .session-link {
+            color: #2c5aa0 !important;
+            text-decoration: none;
+        }
+
+        .session-link:hover {
+            color: #007bff !important;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 20px 15px;
@@ -171,28 +224,28 @@
 <body>
     <h1>Agent Toolkits Community Session</h1>
     <p class="subtitle">The 22nd European Conference on Multi-Agent Systems (EUMAS 2025)</p>
-    <p class="subtitle">September 3, 2025 | Bucharest, Romania</p>
+    <p class="subtitle">September 3, 2025 | Bucharest, Romania & online</p>
 
     <h2></h2>
     <p>
         The Agent Toolkits Community Session aims to bring together researchers and practitioners working in the domain of Engineering Multi-Agent Systems in an open and discussion-oriented setting — in which we welcome the sharing of research results, demonstrators, practical experiences, or position statements without the constraints of a formal peer-reviewing process.
     </p>
     <p>
-        This year's edition is hosted by <a href="https://euramas.github.io/eumas2025/" target="_blank">EUMAS 2025</a> and will be held in a hybrid format, allowing for both in-person and online attendance. To register for online attendance, please <a href="https://forms.gle/PLhDcvjoMRohaWcB7" target="_blank">fill out this form</a> by <strong>August 20, 2025</strong>.
+        This year's edition is hosted by <a href="https://euramas.github.io/eumas2025/" class="session-link" target="_blank">EUMAS 2025</a> and will be held in a hybrid format, allowing for both in-person and online attendance. To register for online attendance, please <a href="https://forms.gle/PLhDcvjoMRohaWcB7" class="session-link" target="_blank">fill out this form</a> by <strong>August 20, 2025</strong>.
     </p>
 
     <h4>Organizers</h4>
     <p>
         <ul>
-            <li><a href="https://www.linkedin.com/in/katharine-beaumont-28a0919b/" target="_blank">Katharine Beaumont</a>, University College Dublin (IE)</li>
-            <li><a href="https:/andreiciortea.ro" target="_blank">Andrei Ciortea</a>, University of St.Gallen (CH) and Inria (FR)</li>
+            <li><a href="https://www.linkedin.com/in/katharine-beaumont-28a0919b/" class="session-link" target="_blank">Katharine Beaumont</a>, University College Dublin (IE)</li>
+            <li><a href="https:/andreiciortea.ro" class="session-link" target="_blank">Andrei Ciortea</a>, University of St.Gallen (CH) and Inria (FR)</li>
         </ul>
     </p>
 
     <h2>Agenda</h2>
 
     <p>
-        <a href="https://zonestamp.toolforge.org/1756906200" target="_blank">Click here</a> to get the session's starting time according to your location.
+        <a href="https://zonestamp.toolforge.org/1756906200" class="session-link" target="_blank">Click here</a> to get the session's starting time according to your location.
     </p>
 
     <table>
@@ -207,25 +260,25 @@
                 <td class="time-column">16:30 - 16:35</td>
                 <td>Welcome and Opening</td>
             </tr>
-            <tr>
+            <tr class="session-group-1">
                 <td class="time-column" rowspan="2">16:35 - 17:05</td>
-                <td><a href="#session1" style="text-decoration: none; color: inherit;">Session 1: Agent Programming with LLMs</a></td>
+                <td><a href="#session1" class="session-link">Session 1: Agent Programming with LLMs</a></td>
             </tr>
-            <tr>
+            <tr class="session-group-1">
                 <td>Joint Q&amp;A Session</td>
             </tr>
-            <tr>
+            <tr class="session-group-2">
                 <td class="time-column" rowspan="2">17:05 - 17:35</td>
-                <td><a href="#session2" style="text-decoration: none; color: inherit;">Session 2: Conceptual Dimensions, Tools, and Communities</a></td>
+                <td><a href="#session2" class="session-link">Session 2: Conceptual Dimensions, Tools, and Communities</a></td>
             </tr>
-            <tr>
+            <tr class="session-group-2">
                 <td>Joint Q&amp;A Session</td>
             </tr>
-            <tr>
+            <tr class="session-group-3">
                 <td class="time-column" rowspan="2">17:35 - 18:05</td>
-                <td><a href="#session3" style="text-decoration: none; color: inherit;">Session 3: Interaction, Interoperability, and Governance</a></td>
+                <td><a href="#session3" class="session-link">Session 3: Interaction, Interoperability, and Governance</a></td>
             </tr>
-            <tr>
+            <tr class="session-group-3">
                 <td>Joint Q&amp;A Session</td>
             </tr>
             <tr>
@@ -296,5 +349,9 @@
             <div class="paper-authors">Timotheus Kampik</div>
         </li>
     </ul>
+
+    <div class="footnote">
+        HTML template generated with Claude Sonnet 4 ;-)
+    </div>
 </body>
 </html>
